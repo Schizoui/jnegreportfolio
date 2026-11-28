@@ -312,7 +312,7 @@
 
     .experience {
       display: grid;
-      grid-template-columns: 190px 1fr;
+      grid-template-columns: 160px 150px minmax(0, 1fr);
       gap: 25px;
       padding: 25px 0;
       border-top: 1px solid var(--line);
@@ -320,6 +320,20 @@
 
     .experience:first-of-type {
       border-top: 0;
+    }
+
+    .experience-photo {
+      width: 150px;
+      height: 112px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 18px rgba(23,32,51,.08);
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .experience:hover .experience-photo {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(23,32,51,.13);
     }
 
     .date {
@@ -349,6 +363,41 @@
     .experience ul {
       margin: 8px 0 0;
       padding-left: 19px;
+    }
+
+    .experience-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin-top: 12px;
+      padding: 9px 13px;
+      border: 1px solid #d8e2fb;
+      border-radius: 9px;
+      color: var(--blue);
+      background: var(--pale);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all .25s ease;
+    }
+
+    .experience-link:hover {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 7px 16px rgba(36,87,214,.12);
+    }
+
+    body.dark-mode .experience-link {
+      background: #202d43;
+      border-color: #3b4961;
+      color: #b5c8ff;
+    }
+
+    body.dark-mode .experience-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #101827;
     }
 
     /* SKILLS */
@@ -572,7 +621,11 @@
 
       .experience {
         grid-template-columns: 1fr;
-        gap: 7px;
+        gap: 12px;
+      }
+      .experience-photo {
+        width: 100%;
+        height: 180px;
       }
 
       .hero {
@@ -802,7 +855,7 @@
 
       <h1>
         Hi, I'm Jimwell.<br>
-        <span class="gradient-text">Your Reliable Data Entry Specialist.</span>
+        <span class="gradient-text">Your Reliable Virtual Assistant.</span>
       </h1>
 
       <p>
@@ -848,6 +901,7 @@
 
       <div class="experience">
         <div class="date">December 2025 – Present</div>
+        <img class="experience-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85" alt="Real estate paperwork and property operations" loading="lazy">
 
         <div>
           <h3>Intelegencia</h3>
@@ -855,14 +909,18 @@
 
           <ul>
             <li>Enter and maintain contact information in SoftPro.</li>
-            <li>Verify client and coordinator contact details.</li>
+            <li>Verify client and agent's contact details.</li>
             <li>Support title-order processing for real estate properties.</li>
           </ul>
+          <a class="experience-link" href="experience-intelegencia.html">
+            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
       <div class="experience">
         <div class="date">February 2025 – June 2025</div>
+        <img class="experience-photo" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare customer support environment" loading="lazy">
 
         <div>
           <h3>WNS</h3>
@@ -873,11 +931,15 @@
             <li>Supported invoice and claim-related requests, including documentation review and data corrections.</li>
             <li>Processed email-based requests and follow-ups.</li>
           </ul>
+          <a class="experience-link" href="experience-wns.html">
+            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 
       <div class="experience">
         <div class="date">May 2024 – July 2024</div>
+        <img class="experience-photo" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Laboratory measurement and technical work" loading="lazy">
 
         <div>
           <h3>DOST – Industrial Technology Development Institute</h3>
@@ -888,6 +950,9 @@
             <li>Assisted with receiving, releasing, and organizing client documents and reports.</li>
             <li>Observed and assisted with mass measurement and weighing-equipment activities.</li>
           </ul>
+          <a class="experience-link" href="experience-dost.html">
+            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
       </div>
 

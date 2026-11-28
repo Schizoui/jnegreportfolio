@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detailed work experience of Jimwell E. Negre at Intelegencia.">
+  <title>Intelegencia | Jimwell E. Negre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #667085;
+      --blue: #2457d6;
+      --pale: #eef3ff;
+      --line: #e7eaf0;
+      --white: #fff;
+      --bg: #f7f8fb;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: "DM Sans", sans-serif; line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1000px, calc(100% - 40px)); margin: auto; }
+    header {
+      position: sticky; top: 0; z-index: 5;
+      background: rgba(255,255,255,.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .brand { font: 800 15px Manrope, sans-serif; letter-spacing: .04em; }
+    .brand span { color: var(--blue); }
+    .nav-right { display: flex; align-items: center; gap: 12px; }
+    .back-link { color: #475467; font-size: 13px; font-weight: 700; transition: color .2s ease; }
+    .back-link:hover { color: var(--blue); }
+    .theme-toggle {
+      width: 42px; height: 42px; flex: 0 0 42px; display: inline-flex;
+      align-items: center; justify-content: center; border: 1px solid var(--line);
+      border-radius: 50%; background: #fff; color: var(--ink); font-size: 17px;
+      cursor: pointer; transition: all .25s ease;
+    }
+    .theme-toggle:hover { background: var(--pale); color: var(--blue); transform: translateY(-2px); }
+    .hero {
+      padding: 76px 0 54px;
+      background: radial-gradient(circle at 85% 15%, #dce7ff 0, transparent 32%),
+                  linear-gradient(135deg, #fff 0%, #f5f7ff 100%);
+      border-bottom: 1px solid var(--line);
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--blue);
+      font-weight: 800; font-size: 12px; letter-spacing: .13em; text-transform: uppercase;
+    }
+    .eyebrow i { font-size: 14px; }
+    h1, h2, h3 { font-family: Manrope, sans-serif; line-height: 1.2; }
+    h1 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -.035em; margin: 18px 0 12px; }
+    .subtitle { color: var(--blue); font-size: 16px; font-weight: 700; margin: 0 0 12px; }
+    .summary { color: #526078; font-size: 16px; max-width: 760px; margin: 0; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 22px; color: #667085; font-size: 13px; }
+    .meta-row span { display: inline-flex; align-items: center; gap: 8px; }
+    .meta-row i { color: var(--blue); }
+    .visual-banner {
+      width: min(1000px, calc(100% - 40px));
+      height: 260px;
+      margin: 30px auto 0;
+      overflow: hidden;
+      border-radius: 18px;
+      border: 1px solid var(--line);
+      box-shadow: 0 12px 30px rgba(23,32,51,.09);
+      position: relative;
+      background: #e9eef8;
+    }
+    .visual-banner img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .visual-banner::after {
+      content: "";
+      position: absolute; inset: 45% 0 0;
+      background: linear-gradient(transparent, rgba(15,23,42,.48));
+      pointer-events: none;
+    }
+    @media(max-width:600px) {
+      .visual-banner { height: 185px; margin-top: 20px; }
+    }
+    main { padding: 36px 0 72px; }
+    .content-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr); gap: 22px; align-items: start; }
+    .panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 16px;
+      padding: 26px; box-shadow: 0 8px 28px rgba(23,32,51,.035); margin-bottom: 18px;
+    }
+    .section-kicker { display: flex; align-items: center; gap: 9px; color: var(--blue); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h2 { font-size: 23px; letter-spacing: -.025em; margin: 8px 0 17px; }
+    h3 { font-size: 16px; margin: 0 0 6px; }
+    .task + .task { margin-top: 22px; padding-top: 19px; border-top: 1px solid var(--line); }
+    .task p { color: #596579; font-size: 14px; margin: 0 0 8px; }
+    ul { padding-left: 19px; margin: 9px 0 0; }
+    li { color: #596579; font-size: 14px; margin: 7px 0; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; color: #475467; font-size: 12px; font-weight: 600; background: #fff; }
+    .note { color: #667085; font-size: 13px; margin: 0; }
+    .bottom-actions { display: flex; flex-wrap: wrap; gap: 11px; margin-top: 24px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 11px 16px; border-radius: 9px; font-size: 13px; font-weight: 700;
+      border: 1px solid var(--blue); background: var(--blue); color: #fff; transition: all .25s ease;
+    }
+    .btn:hover { background: #fff; color: var(--blue); transform: translateY(-2px); }
+    .btn.secondary { background: #fff; color: var(--ink); border-color: #d6dce8; }
+    .btn.secondary:hover { color: var(--blue); border-color: var(--blue); }
+    footer { padding: 25px 0; color: #8791a3; font-size: 12px; text-align: center; border-top: 1px solid var(--line); }
+    body.dark-mode {
+      --ink: #edf2ff; --muted: #aab6cc; --blue: #91adff; --pale: #263653;
+      --line: #303d54; --white: #1b273b; --bg: #101827; background: var(--bg); color: var(--ink);
+    }
+    body.dark-mode header { background: rgba(16,24,39,.94); border-bottom-color: var(--line); }
+    body.dark-mode .back-link, body.dark-mode .meta-row { color: #c6d0e2; }
+    body.dark-mode .theme-toggle { background: #202d43; color: #facc15; border-color: #3b4961; }
+    body.dark-mode .hero { background: radial-gradient(circle at 85% 15%, #263b65 0, transparent 34%), linear-gradient(135deg, #101827 0%, #17243a 100%); border-bottom-color: var(--line); }
+    body.dark-mode .summary, body.dark-mode .task p, body.dark-mode li, body.dark-mode .note { color: #bdc8dc; }
+    body.dark-mode .panel { background: #1b273b; border-color: var(--line); }
+    body.dark-mode .task + .task { border-top-color: var(--line); }
+    body.dark-mode .tag { background: #202d43; border-color: #3b4961; color: #dce5f5; }
+    body.dark-mode .btn.secondary { background: #1b273b; color: #edf2ff; border-color: #465570; }
+    body.dark-mode .btn.secondary:hover { background: #fff; color: #2457d6; }
+    body.dark-mode footer { color: #9ba9c1; border-top-color: var(--line); }
+    @media (max-width: 720px) {
+      .content-grid { grid-template-columns: 1fr; }
+      .hero { padding: 58px 0 42px; }
+      main { padding: 32px 0 52px; }
+      .panel { padding: 21px; }
+    }
+    @media (max-width: 480px) {
+      .wrap { width: min(100% - 28px, 1000px); }
+      nav { min-height: 66px; }
+      .theme-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+      .back-link { font-size: 12px; }
+    }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="index.html">JIMWELL <span>NEGRE</span></a>
+        <div class="nav-right">
+          <a class="back-link" href="index.html#experience"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Portfolio</a>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow"><i class="fa-solid fa-building" aria-hidden="true"></i> Detailed Work Experience</div>
+      <h1>Intelegencia</h1>
+      <p class="subtitle">Data Entry Specialist · Real Estate Operations</p>
+      <p class="summary">Supporting real estate operations through accurate data entry, contact verification, and title-order support using SoftPro.</p>
+      <div class="meta-row">
+        <span><i class="fa-regular fa-calendar" aria-hidden="true"></i> December 2025 – Present</span>
+        <span><i class="fa-solid fa-user-tie" aria-hidden="true"></i> Jimwell E. Negre</span>
+      </div>
+    </div>
+  </section>
+
+  <figure class="visual-banner">
+    <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1800&q=85" alt="Real estate operations and property documentation" loading="lazy">
+  </figure>
+
+  <main class="wrap">
+    <div class="content-grid">
+      <div>
+        <section class="panel">
+          <div class="section-kicker"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Responsibilities</div>
+          <h2>Work Details</h2>
+          <div class="task">
+              <h3>Data Entry & Record Maintenance</h3>
+              <p>Maintain contact and order-related information in SoftPro to support organized real estate records.</p>
+              <ul><li>Enter and update contact information in the SoftPro system.</li><li>Review information for completeness and consistency while encoding or updating records.</li><li>Keep information organized to support day-to-day order processing.</li></ul>
+            </div><div class="task">
+              <h3>Contact Verification & Coordination</h3>
+              <p>Help ensure that the contact details associated with an order are accurate and usable.</p>
+              <ul><li>Verify client and agent's contact details.</li><li>Check submitted information and identify details that may need confirmation or correction.</li><li>Support communication workflows by maintaining reliable contact records.</li></ul>
+            </div><div class="task">
+              <h3>Real Estate Title-Order Support</h3>
+              <p>Provide data-entry support for title orders connected with real estate properties.</p>
+              <ul><li>Assist with title-order processing by entering and checking property and contact information.</li><li>Save title request to the SoftPro System.</li></ul>
+            </div>
+        </section>
+      </div>
+      <aside>
+        <section class="panel">
+          <div class="section-kicker"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Skills & tools</div>
+          <h2>Related Experience</h2>
+          <div class="tag-list"><span class="tag">SoftPro</span><span class="tag">Data Entry</span><span class="tag">Contact Verification</span><span class="tag">Record Management</span><span class="tag">Real Estate Operations</span></div>
+        </section>
+        <section class="panel">
+          <div class="section-kicker"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Role overview</div>
+          <h2>Professional Focus</h2>
+          <p class="note">The responsibilities above describe data-entry and order-support work; they do not imply independent title examination or legal advice.</p>
+        </section>
+      </aside>
+    </div>
+    <div class="bottom-actions">
+      <a class="btn" href="index.html#experience"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Work Experience</a>
+      <a class="btn secondary" href="index.html#contact"><i class="fa-regular fa-envelope" aria-hidden="true"></i> Get in Touch</a>
+    </div>
+  </main>
+
+  <footer><div class="wrap">© <span id="year"></span> Jimwell E. Negre · Career Portfolio</div></footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = themeToggle.querySelector('i');
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.body.classList.toggle('dark-mode', isDark);
+      themeIcon.classList.toggle('fa-moon', !isDark);
+      themeIcon.classList.toggle('fa-sun', isDark);
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    applyTheme(localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light');
+    themeToggle.addEventListener('click', function() {
+      const nextTheme = document.body.classList.contains('dark-mode') ? 'light' : 'dark';
+      applyTheme(nextTheme);
+      localStorage.setItem('portfolio-theme', nextTheme);
+    });
+  </script>
+</body>
+</html>
