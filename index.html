@@ -357,6 +357,7 @@
     .experience-link {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 9px;
       margin-top: 12px;
       padding: 9px 13px;
@@ -366,6 +367,8 @@
       background: var(--pale);
       font-size: 13px;
       font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
       transition: all .25s ease;
     }
 
@@ -375,6 +378,18 @@
       color: #fff;
       transform: translateY(-2px);
       box-shadow: 0 7px 16px rgba(36,87,214,.12);
+    }
+
+    body.dark-mode .experience-link {
+      background: #202d43;
+      border-color: #3b4961;
+      color: #b5c8ff;
+    }
+
+    body.dark-mode .experience-link:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #101827;
     }
 
     /* SKILLS */
@@ -504,7 +519,7 @@
       box-shadow: 0 8px 18px rgba(255,255,255,.15);
     }
 
-    /* EMAIL POPUP */
+    /* POPUP MODALS */
 
     .email-modal {
       display: none;
@@ -582,6 +597,39 @@
       border-color: var(--blue);
       transform: translateY(-3px);
       box-shadow: 0 8px 18px rgba(36,87,214,.10);
+    }
+
+    /* BACK TO TOP POPUP BUTTON */
+
+    .portfolio-popup-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--blue);
+      background: var(--blue);
+      color: white;
+      transition: all .25s ease;
+    }
+
+    .portfolio-popup-btn:hover {
+      background: white;
+      color: var(--blue);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(36,87,214,.12);
+    }
+
+    body.dark-mode .portfolio-popup-btn:hover {
+      background: #263653;
+      color: #b5c8ff;
     }
 
     @keyframes popup {
@@ -816,6 +864,7 @@
 <body>
 
 <!-- NAVIGATION -->
+
 <header>
   <div class="wrap">
     <nav>
@@ -841,6 +890,7 @@
 <main id="top">
 
   <!-- HERO -->
+
   <section class="hero">
     <div class="wrap">
 
@@ -869,6 +919,7 @@
   </section>
 
   <!-- ABOUT -->
+
   <section id="about">
     <div class="wrap">
 
@@ -893,8 +944,10 @@
   </section>
 
   <!-- EXPERIENCE -->
+
   <section id="experience"
            style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+
     <div class="wrap">
 
       <div class="section-kicker">
@@ -905,6 +958,7 @@
       <h2>Work experience</h2>
 
       <!-- INTELEGENCIA -->
+
       <div class="experience">
         <div class="date">December 2025 – Present</div>
 
@@ -931,6 +985,7 @@
       </div>
 
       <!-- WNS -->
+
       <div class="experience">
         <div class="date">February 2025 – June 2025</div>
 
@@ -957,6 +1012,7 @@
       </div>
 
       <!-- DOST -->
+
       <div class="experience">
         <div class="date">May 2024 – July 2024</div>
 
@@ -986,6 +1042,7 @@
   </section>
 
   <!-- SKILLS -->
+
   <section id="skills">
     <div class="wrap">
 
@@ -1028,6 +1085,7 @@
   </section>
 
   <!-- TECHNICAL PROJECTS -->
+
   <section id="projects">
     <div class="wrap">
 
@@ -1047,6 +1105,7 @@
       <div class="grid" style="margin-top:30px;">
 
         <!-- PROJECT 1: PERSONAL PORTFOLIO -->
+
         <div class="card project-card">
           <div class="meta">PERSONAL WEB DEVELOPMENT PROJECT</div>
 
@@ -1089,17 +1148,20 @@
             <li>Published the website using Cloudflare Pages.</li>
           </ul>
 
-          <a class="experience-link project-link"
-             href="YOUR_PORTFOLIO_URL"
-             target="_blank"
-             rel="noopener noreferrer">
+          <!-- UPDATED: OPENS PORTFOLIO POPUP -->
+
+          <button class="experience-link project-link"
+                  type="button"
+                  onclick="openPortfolioPopup()">
+
             View Live Website
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
-          </a>
+
+          </button>
         </div>
 
-
         <!-- PROJECT 2: COFFEE SHOP -->
+
         <div class="card project-card">
           <div class="meta">BUSINESS WEB DEVELOPMENT PROJECT</div>
 
@@ -1144,13 +1206,15 @@
              href="coffee_shop_website/index.html"
              target="_blank"
              rel="noopener noreferrer">
+
             View Live Website
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
           </a>
         </div>
 
-
         <!-- PROJECT 3: BUSINESS WEBSITE -->
+
         <div class="card project-card">
           <div class="meta">BUSINESS WEB DEVELOPMENT PROJECT</div>
 
@@ -1194,8 +1258,10 @@
              href="business_website/index.html"
              target="_blank"
              rel="noopener noreferrer">
+
             View Live Website
             <i class="fa-solid fa-arrow-up-right-from-square"></i>
+
           </a>
         </div>
 
@@ -1210,6 +1276,7 @@
   </section>
 
   <!-- EDUCATION -->
+
   <section id="education" style="padding-top:15px">
     <div class="wrap">
 
@@ -1232,6 +1299,7 @@
   </section>
 
   <!-- CONTACT -->
+
   <section id="contact">
     <div class="wrap">
 
@@ -1260,24 +1328,37 @@
           </button>
 
           <!-- SOCIAL MEDIA -->
+
           <div class="social-icons">
 
             <a href="https://www.linkedin.com/in/negre-jimwell-38baa6255/"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="LinkedIn" title="LinkedIn">
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="LinkedIn"
+               title="LinkedIn">
+
               <i class="fa-brands fa-linkedin-in"></i>
+
             </a>
 
             <a href="https://www.facebook.com/profile.php?id=61588163763136"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Facebook" title="Facebook">
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Facebook"
+               title="Facebook">
+
               <i class="fa-brands fa-facebook-f"></i>
+
             </a>
 
             <a href="https://www.instagram.com/schizoui/"
-               target="_blank" rel="noopener noreferrer"
-               aria-label="Instagram" title="Instagram">
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Instagram"
+               title="Instagram">
+
               <i class="fa-brands fa-instagram"></i>
+
             </a>
 
           </div>
@@ -1291,6 +1372,7 @@
 </main>
 
 <!-- FOOTER -->
+
 <footer>
   <div class="wrap">
     © <span id="year"></span> Jimwell E. Negre · Career Portfolio
@@ -1298,48 +1380,107 @@
 </footer>
 
 <!-- EMAIL OPTIONS POPUP -->
+
 <div id="emailModal" class="email-modal"
-     role="dialog" aria-modal="true"
+     role="dialog"
+     aria-modal="true"
      aria-labelledby="emailTitle">
 
   <div class="email-box">
 
-    <button class="close-modal" type="button"
-            onclick="closeEmailOptions()" aria-label="Close">
+    <button class="close-modal"
+            type="button"
+            onclick="closeEmailOptions()"
+            aria-label="Close">
       &times;
     </button>
 
     <h3 id="emailTitle">Let's connect!</h3>
+
     <p>Choose your preferred email platform.</p>
 
-    <a id="gmailLink" class="email-option"
-       href="#" target="_blank" rel="noopener noreferrer">
+    <a id="gmailLink"
+       class="email-option"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+
       <i class="fa-brands fa-google"></i>
       Gmail
+
     </a>
 
-    <a id="outlookLink" class="email-option"
-       href="#" target="_blank" rel="noopener noreferrer">
+    <a id="outlookLink"
+       class="email-option"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+
       <i class="fa-brands fa-microsoft"></i>
       Outlook
+
     </a>
 
   </div>
 </div>
 
+<!-- NEW: PERSONAL PORTFOLIO POPUP -->
+
+<div id="portfolioModal"
+     class="email-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="portfolioTitle">
+
+  <div class="email-box">
+
+    <button class="close-modal"
+            type="button"
+            onclick="closePortfolioPopup()"
+            aria-label="Close">
+      &times;
+    </button>
+
+    <div style="font-size:38px;color:var(--blue);margin-bottom:12px;">
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+
+    <h3 id="portfolioTitle">You're already here!</h3>
+
+    <p>
+      You're currently viewing my personal portfolio website.
+      Thanks for taking the time to explore my work!
+    </p>
+
+    <button class="portfolio-popup-btn"
+            type="button"
+            onclick="backToTop()">
+
+      <i class="fa-solid fa-arrow-up"></i>
+      Back to Top
+
+    </button>
+
+  </div>
+</div>
+
 <!-- JAVASCRIPT -->
+
 <script>
 
   // AUTOMATIC FOOTER YEAR
+
   document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
   // DARK MODE TOGGLE
+
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = themeToggle.querySelector("i");
 
   function applyTheme(theme) {
+
     const isDark = theme === "dark";
 
     document.body.classList.toggle("dark-mode", isDark);
@@ -1358,6 +1499,7 @@
   applyTheme(savedTheme === "dark" ? "dark" : "light");
 
   themeToggle.addEventListener("click", function() {
+
     const nextTheme = document.body.classList.contains("dark-mode")
       ? "light"
       : "dark";
@@ -1365,14 +1507,17 @@
     applyTheme(nextTheme);
 
     localStorage.setItem("portfolio-theme", nextTheme);
+
   });
 
 
   // EMAIL ADDRESS
+
   const myEmail = "jimonegre@gmail.com";
 
 
   // OPEN EMAIL POPUP
+
   function openEmailOptions() {
 
     const subject = encodeURIComponent("Professional Inquiry");
@@ -1385,28 +1530,84 @@
       `https://outlook.live.com/mail/0/deeplink/compose?to=${encodeURIComponent(myEmail)}&subject=${subject}&body=${body}`;
 
     document.getElementById("emailModal").style.display = "flex";
+
   }
 
 
   // CLOSE EMAIL POPUP
+
   function closeEmailOptions() {
+
     document.getElementById("emailModal").style.display = "none";
+
   }
 
 
-  // CLOSE EMAIL POPUP OUTSIDE
+  // NEW: OPEN PERSONAL PORTFOLIO POPUP
+
+  function openPortfolioPopup() {
+
+    document.getElementById("portfolioModal").style.display = "flex";
+
+  }
+
+
+  // NEW: CLOSE PERSONAL PORTFOLIO POPUP
+
+  function closePortfolioPopup() {
+
+    document.getElementById("portfolioModal").style.display = "none";
+
+  }
+
+
+  // NEW: SMOOTH BACK TO TOP
+
+  function backToTop() {
+
+    closePortfolioPopup();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+  }
+
+
+  // CLOSE EMAIL POPUP WHEN CLICKING OUTSIDE
+
   document.getElementById("emailModal").addEventListener("click", function(e) {
+
     if (e.target === this) {
       closeEmailOptions();
     }
+
   });
 
 
-  // ESCAPE KEY
-  document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") {
-      closeEmailOptions();
+  // CLOSE PORTFOLIO POPUP WHEN CLICKING OUTSIDE
+
+  document.getElementById("portfolioModal").addEventListener("click", function(e) {
+
+    if (e.target === this) {
+      closePortfolioPopup();
     }
+
+  });
+
+
+  // ESCAPE KEY SUPPORT
+
+  document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+
+      closeEmailOptions();
+      closePortfolioPopup();
+
+    }
+
   });
 
 </script>
