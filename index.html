@@ -7,12 +7,12 @@
   <meta name="description" content="Professional portfolio of Jimwell E. Negre.">
   <title>Jimwell E. Negre | Career Portfolio</title>
 
-  <!-- Google Fonts -->
+  <!-- GOOGLE FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Font Awesome Icons -->
+  <!-- FONT AWESOME -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <style>
@@ -68,6 +68,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 18px;
     }
 
     .brand {
@@ -128,43 +129,34 @@
       line-height: 1.18;
     }
 
- h1 {
-  font-family: Manrope, sans-serif;
-  font-size: clamp(40px, 6vw, 66px);
-  letter-spacing: -0.002em;
-  line-height: 1.25;
-  margin: 20px 0 24px;
-  max-width: 900px;
-}
+    h1 {
+      font-size: clamp(40px, 6vw, 66px);
+      letter-spacing: -.002em;
+      line-height: 1.25;
+      margin: 20px 0 24px;
+      max-width: 900px;
+    }
 
+    .gradient-text {
+      background: linear-gradient(
+        90deg,
+        #2457d6,
+        #7c3aed,
+        #a855f7,
+        #2457d6
+      );
+      background-size: 300% auto;
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: gradientMove 5s ease infinite;
+    }
 
-.gradient-text {
-  background: linear-gradient(
-    90deg,
-    #2457d6,
-    #7c3aed,
-    #a855f7,
-    #2457d6
-  );
-  background-size: 300% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: gradientMove 5s ease infinite;
-}
-
-@keyframes gradientMove {
-  0% {
-    background-position: 0% center;
-  }
-  50% {
-    background-position: 100% center;
-  }
-  100% {
-    background-position: 0% center;
-  }
-}
-
+    @keyframes gradientMove {
+      0% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+      100% { background-position: 0% center; }
+    }
 
     .hero p {
       font-size: 18px;
@@ -173,7 +165,7 @@
       margin: 0 0 28px;
     }
 
-    /* BUTTONS AND 3D EFFECT */
+    /* BUTTONS */
 
     .actions {
       display: flex;
@@ -203,11 +195,7 @@
       background: white;
       color: var(--blue);
       border-color: white;
-      transform: perspective(800px)
-        translateY(-5px)
-        rotateX(5deg)
-        rotateY(-3deg);
-
+      transform: perspective(800px) translateY(-5px) rotateX(5deg) rotateY(-3deg);
       box-shadow:
         0 10px 20px rgba(255,255,255,.4),
         0 15px 30px rgba(23,32,51,.15),
@@ -331,6 +319,7 @@
       box-shadow: 0 6px 18px rgba(23,32,51,.08);
       transition: transform .3s ease, box-shadow .3s ease;
     }
+
     .experience:hover .experience-photo {
       transform: translateY(-3px);
       box-shadow: 0 12px 24px rgba(23,32,51,.13);
@@ -388,18 +377,6 @@
       box-shadow: 0 7px 16px rgba(36,87,214,.12);
     }
 
-    body.dark-mode .experience-link {
-      background: #202d43;
-      border-color: #3b4961;
-      color: #b5c8ff;
-    }
-
-    body.dark-mode .experience-link:hover {
-      background: var(--blue);
-      border-color: var(--blue);
-      color: #101827;
-    }
-
     /* SKILLS */
 
     .skill-list {
@@ -430,6 +407,26 @@
       font-size: 12px;
       color: #8a94a6;
       margin-top: 18px;
+    }
+
+    /* PROJECT CARDS */
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card .project-description {
+      min-height: 120px;
+    }
+
+    .project-card .skill-list {
+      margin-top: 5px;
+    }
+
+    .project-card .project-link {
+      margin-top: auto;
+      align-self: flex-start;
     }
 
     /* CONTACT */
@@ -476,7 +473,7 @@
       gap: 17px;
     }
 
-    /* SOCIAL MEDIA ICONS */
+    /* SOCIAL ICONS */
 
     .social-icons {
       display: flex;
@@ -607,59 +604,7 @@
       text-align: center;
     }
 
-    /* RESPONSIVE */
-
-    @media(max-width:760px) {
-      .navlinks {
-        gap: 12px;
-        font-size: 12px;
-      }
-
-      .grid {
-        grid-template-columns: 1fr;
-      }
-
-      .experience {
-        grid-template-columns: 1fr;
-        gap: 12px;
-      }
-      .experience-photo {
-        width: 100%;
-        height: 180px;
-      }
-
-      .hero {
-        padding: 68px 0 58px;
-      }
-
-      .contact {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .contact-right {
-        align-items: flex-start;
-      }
-    }
-
-    @media(max-width:480px) {
-      .navlinks a:nth-child(2) {
-        display: none;
-      }
-
-      .wrap {
-        width: min(100% - 28px, 1100px);
-      }
-
-      .email-box {
-        padding: 30px 22px;
-      }
-    }
-
     /* DARK MODE TOGGLE */
-    nav {
-      gap: 18px;
-    }
 
     .theme-toggle {
       width: 42px;
@@ -684,6 +629,7 @@
     }
 
     /* DARK MODE */
+
     body.dark-mode {
       --ink: #edf2ff;
       --muted: #aab6cc;
@@ -697,7 +643,7 @@
     }
 
     body.dark-mode header {
-      background: rgba(16, 24, 39, .94);
+      background: rgba(16,24,39,.94);
       border-bottom-color: var(--line);
     }
 
@@ -797,8 +743,41 @@
       color: #9ba9c1;
     }
 
-    /* Keep the theme control usable on smaller screens. */
+    /* RESPONSIVE */
+
     @media(max-width:760px) {
+      .navlinks {
+        gap: 12px;
+        font-size: 12px;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .experience {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .experience-photo {
+        width: 100%;
+        height: 180px;
+      }
+
+      .hero {
+        padding: 68px 0 58px;
+      }
+
+      .contact {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .contact-right {
+        align-items: flex-start;
+      }
+
       nav {
         gap: 10px;
       }
@@ -808,14 +787,29 @@
         height: 38px;
         flex-basis: 38px;
       }
+
+      .project-card .project-description {
+        min-height: auto;
+      }
     }
 
     @media(max-width:480px) {
       .navlinks {
         gap: 10px;
       }
-    }
 
+      .navlinks a:nth-child(2) {
+        display: none;
+      }
+
+      .wrap {
+        width: min(100% - 28px, 1100px);
+      }
+
+      .email-box {
+        padding: 30px 22px;
+      }
+    }
   </style>
 </head>
 
@@ -835,8 +829,9 @@
         <a href="#contact">Contact</a>
       </div>
 
-      <button class="theme-toggle" id="themeToggle" type="button"
-              aria-label="Switch to dark mode" title="Switch theme">
+      <button class="theme-toggle" id="themeToggle"
+              type="button" aria-label="Switch to dark mode"
+              title="Switch theme">
         <i class="fa-solid fa-moon" aria-hidden="true"></i>
       </button>
     </nav>
@@ -860,7 +855,9 @@
       </h1>
 
       <p>
-        Data Entry Specialist with experience supporting real estate operations and healthcare customer service. I value accuracy, organized records, and dependable day-to-day support.
+        Data Entry Specialist with experience supporting real estate
+        operations and healthcare customer service. I value accuracy,
+        organized records, and dependable day-to-day support.
       </p>
 
       <div class="actions">
@@ -883,14 +880,21 @@
       <h2>Professional, adaptable, and detail-oriented.</h2>
 
       <p class="intro">
-        I am an Applied Physics graduate with computer-related coursework and practical experience in data entry, healthcare customer service, and real estate title-order support. My work has involved maintaining accurate information, reviewing records, coordinating details, and using office systems to keep processes moving. I am interested in opportunities where I can contribute through reliable administrative, data, and technology-supported work.
+        I am an Applied Physics graduate with computer-related coursework
+        and practical experience in data entry, healthcare customer service,
+        and real estate title-order support. My work has involved maintaining
+        accurate information, reviewing records, coordinating details, and
+        using office systems to keep processes moving. I am interested in
+        opportunities where I can contribute through reliable administrative,
+        data, and technology-supported work.
       </p>
 
     </div>
   </section>
 
   <!-- EXPERIENCE -->
-  <section id="experience" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <section id="experience"
+           style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
     <div class="wrap">
 
       <div class="section-kicker">
@@ -900,9 +904,14 @@
 
       <h2>Work experience</h2>
 
+      <!-- INTELEGENCIA -->
       <div class="experience">
         <div class="date">December 2025 – Present</div>
-        <img class="experience-photo" src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85" alt="Real estate paperwork and property operations" loading="lazy">
+
+        <img class="experience-photo"
+             src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=85"
+             alt="Real estate paperwork and property operations"
+             loading="lazy">
 
         <div>
           <h3>Intelegencia</h3>
@@ -913,15 +922,22 @@
             <li>Verify client and agent's contact details.</li>
             <li>Support title-order processing for real estate properties.</li>
           </ul>
+
           <a class="experience-link" href="experience-intelegencia.html">
-            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            View Full Experience
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
 
+      <!-- WNS -->
       <div class="experience">
         <div class="date">February 2025 – June 2025</div>
-        <img class="experience-photo" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85" alt="Healthcare customer support environment" loading="lazy">
+
+        <img class="experience-photo"
+             src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=85"
+             alt="Healthcare customer support environment"
+             loading="lazy">
 
         <div>
           <h3>WNS</h3>
@@ -932,15 +948,22 @@
             <li>Supported invoice and claim-related requests, including documentation review and data corrections.</li>
             <li>Processed email-based requests and follow-ups.</li>
           </ul>
+
           <a class="experience-link" href="experience-wns.html">
-            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            View Full Experience
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
 
+      <!-- DOST -->
       <div class="experience">
         <div class="date">May 2024 – July 2024</div>
-        <img class="experience-photo" src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85" alt="Laboratory measurement and technical work" loading="lazy">
+
+        <img class="experience-photo"
+             src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=85"
+             alt="Laboratory measurement and technical work"
+             loading="lazy">
 
         <div>
           <h3>DOST – Industrial Technology Development Institute</h3>
@@ -951,8 +974,10 @@
             <li>Assisted with receiving, releasing, and organizing client documents and reports.</li>
             <li>Observed and assisted with mass measurement and weighing-equipment activities.</li>
           </ul>
+
           <a class="experience-link" href="experience-dost.html">
-            View Full Experience <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            View Full Experience
+            <i class="fa-solid fa-arrow-right"></i>
           </a>
         </div>
       </div>
@@ -1020,17 +1045,20 @@
       </p>
 
       <div class="grid" style="margin-top:30px;">
-        <div class="card">
+
+        <!-- PROJECT 1: PERSONAL PORTFOLIO -->
+        <div class="card project-card">
           <div class="meta">PERSONAL WEB DEVELOPMENT PROJECT</div>
 
           <h3>
-            <i class="fa-solid fa-globe" style="color:var(--blue);margin-right:8px;"></i>
+            <i class="fa-solid fa-globe"
+               style="color:var(--blue);margin-right:8px;"></i>
             Personal Portfolio Website
           </h3>
 
-          <p>
-            Designed and developed a personal portfolio website to present my
-            professional background, work experience, skills, and projects.
+          <p class="project-description">
+            Designed and developed a personal portfolio website to present
+            my professional background, work experience, skills, and projects.
             This project also gave me hands-on experience in editing website
             code, organizing files, and publishing a website online.
           </p>
@@ -1042,7 +1070,7 @@
           <div class="skill-list">
             <span class="skill">HTML</span>
             <span class="skill">CSS</span>
-            <span class="skill">Basic JavaScript</span>
+            <span class="skill">JavaScript</span>
             <span class="skill">Visual Studio Code</span>
             <span class="skill">Git</span>
             <span class="skill">GitHub</span>
@@ -1055,25 +1083,128 @@
 
           <ul style="padding-left:20px;color:var(--muted);font-size:14px;">
             <li>Created and organized website layouts using HTML and CSS.</li>
-            <li>Worked with basic JavaScript for interactive website features.</li>
+            <li>Worked with basic JavaScript for interactive features.</li>
             <li>Applied responsive layout adjustments for different screen sizes.</li>
-            <li>Managed and updated website source files using GitHub.</li>
+            <li>Managed website source files using GitHub.</li>
             <li>Published the website using Cloudflare Pages.</li>
           </ul>
 
-          <p class="notice">
-            A self-directed learning project developed to practice and improve
-            my website development skills.
-          </p>
-
-          <a class="experience-link"
-             href="#"
-             onclick="openPortfolioNotice(); return false;">
-            View Portfolio Website
-            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          <a class="experience-link project-link"
+             href="YOUR_PORTFOLIO_URL"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Live Website
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
           </a>
         </div>
+
+
+        <!-- PROJECT 2: COFFEE SHOP -->
+        <div class="card project-card">
+          <div class="meta">BUSINESS WEB DEVELOPMENT PROJECT</div>
+
+          <h3>
+            <i class="fa-solid fa-mug-hot"
+               style="color:var(--blue);margin-right:8px;"></i>
+            Coffee Shop Website
+          </h3>
+
+          <p class="project-description">
+            Created a modern coffee shop website featuring a business
+            introduction, product menu, featured coffee selections,
+            and contact information to establish an online presence
+            for a coffee shop business.
+          </p>
+
+          <p style="margin-top:18px;margin-bottom:10px;">
+            <strong>Tools & technologies</strong>
+          </p>
+
+          <div class="skill-list">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Cloudflare Pages</span>
+          </div>
+
+          <p style="margin-top:18px;margin-bottom:8px;">
+            <strong>What I worked on</strong>
+          </p>
+
+          <ul style="padding-left:20px;color:var(--muted);font-size:14px;">
+            <li>Designed a website layout for a coffee shop business.</li>
+            <li>Organized product and menu information.</li>
+            <li>Applied responsive design for mobile and desktop screens.</li>
+            <li>Created a user-friendly website navigation.</li>
+          </ul>
+
+          <a class="experience-link project-link"
+             href="coffee_shop_website/index.html"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Live Website
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+
+        <!-- PROJECT 3: BUSINESS WEBSITE -->
+        <div class="card project-card">
+          <div class="meta">BUSINESS WEB DEVELOPMENT PROJECT</div>
+
+          <h3>
+            <i class="fa-solid fa-building"
+               style="color:var(--blue);margin-right:8px;"></i>
+            Business Website
+          </h3>
+
+          <p class="project-description">
+            Developed a business website concept designed to present
+            business information, services, and important details
+            through a professional and user-friendly interface.
+          </p>
+
+          <p style="margin-top:18px;margin-bottom:10px;">
+            <strong>Tools & technologies</strong>
+          </p>
+
+          <div class="skill-list">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">JavaScript</span>
+            <span class="skill">VS Code</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Cloudflare Pages</span>
+          </div>
+
+          <p style="margin-top:18px;margin-bottom:8px;">
+            <strong>What I worked on</strong>
+          </p>
+
+          <ul style="padding-left:20px;color:var(--muted);font-size:14px;">
+            <li>Created a professional business website layout.</li>
+            <li>Presented business services and information.</li>
+            <li>Organized content for easy navigation.</li>
+            <li>Applied responsive website design.</li>
+          </ul>
+
+          <a class="experience-link project-link"
+             href="business_website/index.html"
+             target="_blank"
+             rel="noopener noreferrer">
+            View Live Website
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
       </div>
+
+      <p class="notice">
+        These are self-directed projects created to practice website
+        design, development, and deployment.
+      </p>
 
     </div>
   </section>
@@ -1112,10 +1243,12 @@
             Get in touch
           </div>
 
-          <h2>Let’s connect.</h2>
+          <h2>Let's connect.</h2>
 
           <p>
-            I’m open to discussing opportunities where I can contribute my experience in data entry, administrative support, computer skills, programming and operations.
+            I'm open to discussing opportunities where I can contribute
+            my experience in data entry, administrative support, computer
+            skills, programming, and operations.
           </p>
         </div>
 
@@ -1130,26 +1263,20 @@
           <div class="social-icons">
 
             <a href="https://www.linkedin.com/in/negre-jimwell-38baa6255/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="LinkedIn"
-               title="LinkedIn">
+               target="_blank" rel="noopener noreferrer"
+               aria-label="LinkedIn" title="LinkedIn">
               <i class="fa-brands fa-linkedin-in"></i>
             </a>
 
             <a href="https://www.facebook.com/profile.php?id=61588163763136"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Facebook"
-               title="Facebook">
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Facebook" title="Facebook">
               <i class="fa-brands fa-facebook-f"></i>
             </a>
 
             <a href="https://www.instagram.com/schizoui/"
-               target="_blank"
-               rel="noopener noreferrer"
-               aria-label="Instagram"
-               title="Instagram">
+               target="_blank" rel="noopener noreferrer"
+               aria-label="Instagram" title="Instagram">
               <i class="fa-brands fa-instagram"></i>
             </a>
 
@@ -1172,71 +1299,30 @@
 
 <!-- EMAIL OPTIONS POPUP -->
 <div id="emailModal" class="email-modal"
-     role="dialog"
-     aria-modal="true"
+     role="dialog" aria-modal="true"
      aria-labelledby="emailTitle">
 
   <div class="email-box">
 
-    <button class="close-modal"
-            type="button"
-            onclick="closeEmailOptions()"
-            aria-label="Close">
+    <button class="close-modal" type="button"
+            onclick="closeEmailOptions()" aria-label="Close">
       &times;
     </button>
 
     <h3 id="emailTitle">Let's connect!</h3>
-
     <p>Choose your preferred email platform.</p>
 
-    <a id="gmailLink"
-       class="email-option"
-       href="#"
-       target="_blank"
-       rel="noopener noreferrer">
-
+    <a id="gmailLink" class="email-option"
+       href="#" target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-google"></i>
       Gmail
     </a>
 
-    <a id="outlookLink"
-       class="email-option"
-       href="#"
-       target="_blank"
-       rel="noopener noreferrer">
-
+    <a id="outlookLink" class="email-option"
+       href="#" target="_blank" rel="noopener noreferrer">
       <i class="fa-brands fa-microsoft"></i>
       Outlook
     </a>
-
-  </div>
-</div>
-
-<!-- PORTFOLIO NOTICE POPUP -->
-<div id="portfolioNoticeModal" class="email-modal"
-     role="dialog"
-     aria-modal="true"
-     aria-labelledby="portfolioNoticeTitle">
-
-  <div class="email-box">
-
-    <button class="close-modal"
-            type="button"
-            onclick="closePortfolioNotice()"
-            aria-label="Close">
-      &times;
-    </button>
-
-    <h3 id="portfolioNoticeTitle">Portfolio Preview</h3>
-
-    <p>This is a sample of my personal portfolio website.</p>
-
-    <button class="email-option"
-            type="button"
-            onclick="confirmPortfolioNotice()"
-            style="width:100%; background:transparent; cursor:pointer; font-family:inherit; font-size:14px;">
-      OK
-    </button>
 
   </div>
 </div>
@@ -1245,19 +1331,22 @@
 <script>
 
   // AUTOMATIC FOOTER YEAR
-  document.getElementById('year').textContent =
+  document.getElementById("year").textContent =
     new Date().getFullYear();
 
 
-  // DARK MODE TOGGLE (saved between visits)
+  // DARK MODE TOGGLE
   const themeToggle = document.getElementById("themeToggle");
   const themeIcon = themeToggle.querySelector("i");
 
   function applyTheme(theme) {
     const isDark = theme === "dark";
+
     document.body.classList.toggle("dark-mode", isDark);
+
     themeIcon.classList.toggle("fa-moon", !isDark);
     themeIcon.classList.toggle("fa-sun", isDark);
+
     themeToggle.setAttribute(
       "aria-label",
       isDark ? "Switch to light mode" : "Switch to dark mode"
@@ -1265,17 +1354,21 @@
   }
 
   const savedTheme = localStorage.getItem("portfolio-theme");
+
   applyTheme(savedTheme === "dark" ? "dark" : "light");
 
-  themeToggle.addEventListener("click", function () {
+  themeToggle.addEventListener("click", function() {
     const nextTheme = document.body.classList.contains("dark-mode")
       ? "light"
       : "dark";
+
     applyTheme(nextTheme);
+
     localStorage.setItem("portfolio-theme", nextTheme);
   });
 
-  // YOUR EMAIL ADDRESS
+
+  // EMAIL ADDRESS
   const myEmail = "jimonegre@gmail.com";
 
 
@@ -1301,46 +1394,18 @@
   }
 
 
-  // CLOSE WHEN CLICKING OUTSIDE THE POPUP
+  // CLOSE EMAIL POPUP OUTSIDE
   document.getElementById("emailModal").addEventListener("click", function(e) {
-
     if (e.target === this) {
       closeEmailOptions();
     }
-
   });
 
 
-  // CLOSE USING ESCAPE KEY
+  // ESCAPE KEY
   document.addEventListener("keydown", function(e) {
-
     if (e.key === "Escape") {
       closeEmailOptions();
-      closePortfolioNotice();
-    }
-
-  });
-
-  // OPEN PORTFOLIO NOTICE POPUP
-  function openPortfolioNotice() {
-    document.getElementById("portfolioNoticeModal").style.display = "flex";
-  }
-
-  // CLOSE PORTFOLIO NOTICE POPUP
-  function closePortfolioNotice() {
-    document.getElementById("portfolioNoticeModal").style.display = "none";
-  }
-
-  // CLOSE POPUP AND RETURN TO TOP
-  function confirmPortfolioNotice() {
-    closePortfolioNotice();
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-
-  // CLOSE PORTFOLIO NOTICE WHEN CLICKING OUTSIDE
-  document.getElementById("portfolioNoticeModal").addEventListener("click", function(e) {
-    if (e.target === this) {
-      closePortfolioNotice();
     }
   });
 
