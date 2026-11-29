@@ -831,6 +831,7 @@
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
       </div>
 
@@ -981,6 +982,13 @@
         <span class="skill">Data Verification</span>
         <span class="skill">Basic Computer Troubleshooting</span>
         <span class="skill">Basic HTML & CSS</span>
+        <span class="skill">Basic JavaScript</span>
+        <span class="skill">Visual Studio Code</span>
+        <span class="skill">Git</span>
+        <span class="skill">GitHub</span>
+        <span class="skill">Cloudflare Pages</span>
+        <span class="skill">Basic Website Development</span>
+        <span class="skill">Website Deployment</span>
         <span class="skill">Basic Python</span>
         <span class="skill">Basic C / C++ / Java</span>
         <span class="skill">Customer Service</span>
@@ -990,6 +998,82 @@
       <p class="notice">
         Technical skills are listed at a basic level where applicable.
       </p>
+
+    </div>
+  </section>
+
+  <!-- TECHNICAL PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+
+      <div class="section-kicker">
+        <i class="fa-solid fa-code"></i>
+        Development & technology
+      </div>
+
+      <h2>Technical projects</h2>
+
+      <p class="intro">
+        Personal projects that demonstrate my interest in website development,
+        programming, and technology. I enjoy learning new tools and applying
+        my technical knowledge through hands-on projects.
+      </p>
+
+      <div class="grid" style="margin-top:30px;">
+        <div class="card">
+          <div class="meta">PERSONAL WEB DEVELOPMENT PROJECT</div>
+
+          <h3>
+            <i class="fa-solid fa-globe" style="color:var(--blue);margin-right:8px;"></i>
+            Personal Portfolio Website
+          </h3>
+
+          <p>
+            Designed and developed a personal portfolio website to present my
+            professional background, work experience, skills, and projects.
+            This project also gave me hands-on experience in editing website
+            code, organizing files, and publishing a website online.
+          </p>
+
+          <p style="margin-top:18px;margin-bottom:10px;">
+            <strong>Tools & technologies</strong>
+          </p>
+
+          <div class="skill-list">
+            <span class="skill">HTML</span>
+            <span class="skill">CSS</span>
+            <span class="skill">Basic JavaScript</span>
+            <span class="skill">Visual Studio Code</span>
+            <span class="skill">Git</span>
+            <span class="skill">GitHub</span>
+            <span class="skill">Cloudflare Pages</span>
+          </div>
+
+          <p style="margin-top:18px;margin-bottom:8px;">
+            <strong>What I worked on</strong>
+          </p>
+
+          <ul style="padding-left:20px;color:var(--muted);font-size:14px;">
+            <li>Created and organized website layouts using HTML and CSS.</li>
+            <li>Worked with basic JavaScript for interactive website features.</li>
+            <li>Applied responsive layout adjustments for different screen sizes.</li>
+            <li>Managed and updated website source files using GitHub.</li>
+            <li>Published the website using Cloudflare Pages.</li>
+          </ul>
+
+          <p class="notice">
+            A self-directed learning project developed to practice and improve
+            my website development skills.
+          </p>
+
+          <a class="experience-link"
+             href="#"
+             onclick="openPortfolioNotice(); return false;">
+            View Portfolio Website
+            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
 
     </div>
   </section>
@@ -1128,6 +1212,35 @@
   </div>
 </div>
 
+<!-- PORTFOLIO NOTICE POPUP -->
+<div id="portfolioNoticeModal" class="email-modal"
+     role="dialog"
+     aria-modal="true"
+     aria-labelledby="portfolioNoticeTitle">
+
+  <div class="email-box">
+
+    <button class="close-modal"
+            type="button"
+            onclick="closePortfolioNotice()"
+            aria-label="Close">
+      &times;
+    </button>
+
+    <h3 id="portfolioNoticeTitle">Portfolio Preview</h3>
+
+    <p>This is a sample of my personal portfolio website.</p>
+
+    <button class="email-option"
+            type="button"
+            onclick="confirmPortfolioNotice()"
+            style="width:100%; background:transparent; cursor:pointer; font-family:inherit; font-size:14px;">
+      OK
+    </button>
+
+  </div>
+</div>
+
 <!-- JAVASCRIPT -->
 <script>
 
@@ -1203,8 +1316,32 @@
 
     if (e.key === "Escape") {
       closeEmailOptions();
+      closePortfolioNotice();
     }
 
+  });
+
+  // OPEN PORTFOLIO NOTICE POPUP
+  function openPortfolioNotice() {
+    document.getElementById("portfolioNoticeModal").style.display = "flex";
+  }
+
+  // CLOSE PORTFOLIO NOTICE POPUP
+  function closePortfolioNotice() {
+    document.getElementById("portfolioNoticeModal").style.display = "none";
+  }
+
+  // CLOSE POPUP AND RETURN TO TOP
+  function confirmPortfolioNotice() {
+    closePortfolioNotice();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // CLOSE PORTFOLIO NOTICE WHEN CLICKING OUTSIDE
+  document.getElementById("portfolioNoticeModal").addEventListener("click", function(e) {
+    if (e.target === this) {
+      closePortfolioNotice();
+    }
   });
 
 </script>
