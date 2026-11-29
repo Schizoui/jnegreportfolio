@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Brew & Bloom Coffee — thoughtfully brewed coffee, fresh pastries, and a cozy place to slow down.">
+  <title>Brew & Bloom | Coffee & Comfort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f8f3ea;
+      --paper: #fffdf9;
+      --brown: #38251d;
+      --coffee: #70452e;
+      --caramel: #c88b52;
+      --sage: #68745b;
+      --muted: #7e756c;
+      --line: rgba(56,37,29,.13);
+      --shadow: 0 18px 50px rgba(56,37,29,.10);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--brown); background: var(--paper); font-family: "DM Sans", sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; cursor: pointer; }
+    .container { width: min(1120px, calc(100% - 40px)); margin: auto; }
+    .announcement { background: var(--brown); color: #fff6e9; text-align: center; padding: 10px 16px; font-size: 12px; letter-spacing: .08em; }
+    header { position: sticky; top: 0; z-index: 20; background: rgba(255,253,249,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.04em; font-size: 20px; white-space: nowrap; }
+    .brand-mark { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--cream); background: var(--coffee); font-size: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; }
+    .nav-links a:hover { color: var(--caramel); }
+    .btn { border: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 13px 20px; border-radius: 999px; font-weight: 700; font-size: 13px; transition: transform .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-dark { color: white; background: var(--brown); }
+    .btn-dark:hover { background: var(--coffee); }
+    .btn-light { background: var(--cream); color: var(--brown); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: transparent; border-radius: 50%; width: 42px; height: 42px; color: var(--brown); }
+    .hero { background: var(--cream); padding: 76px 0 84px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 64px; }
+    .eyebrow { color: var(--coffee); text-transform: uppercase; letter-spacing: .16em; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
+    .eyebrow:before { content: ""; width: 26px; height: 1px; background: var(--caramel); }
+    h1, h2, h3 { font-family: "Playfair Display", serif; font-weight: 600; letter-spacing: -.035em; }
+    h1 { font-size: clamp(44px, 6vw, 76px); line-height: 1.05; margin: 20px 0; }
+    h1 em { color: var(--coffee); font-weight: 500; }
+    .hero-copy { max-width: 500px; color: var(--muted); line-height: 1.8; font-size: 15px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-note { margin-top: 28px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 12px; }
+    .mini-avatars { display: flex; }
+    .mini-avatars span { width: 27px; height: 27px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--cream); margin-left: -6px; background: #d9b28a; font-size: 12px; }
+    .mini-avatars span:first-child { margin-left: 0; background: #b7c1a4; }
+    .hero-image { position: relative; min-height: 450px; }
+    .hero-image img { width: 100%; height: 450px; object-fit: cover; border-radius: 48% 48% 18px 18px; box-shadow: var(--shadow); }
+    .floating-card { position: absolute; bottom: 25px; left: -28px; background: var(--paper); padding: 16px 20px; border-radius: 14px; box-shadow: var(--shadow); }
+    .floating-card strong { display: block; font-family: "Playfair Display", serif; font-size: 21px; }
+    .floating-card small { color: var(--muted); font-size: 11px; }
+    section { padding: 90px 0; }
+    .section-head { text-align: center; max-width: 590px; margin: 0 auto 42px; }
+    .section-head .eyebrow { justify-content: center; }
+    .section-head h2 { font-size: clamp(34px, 4vw, 48px); margin: 14px 0; }
+    .section-head p { color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .menu-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+    .tab { border: 1px solid var(--line); background: transparent; color: var(--muted); padding: 10px 18px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .tab.active, .tab:hover { background: var(--brown); color: white; border-color: var(--brown); }
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .menu-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: white; transition: transform .2s, box-shadow .2s; }
+    .menu-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .menu-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .menu-card-body { padding: 20px; }
+    .menu-card-top { display: flex; align-items: start; justify-content: space-between; gap: 10px; }
+    .menu-card h3 { margin: 0; font-size: 22px; }
+    .price { color: var(--coffee); font-weight: 700; white-space: nowrap; font-size: 14px; }
+    .menu-card p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 12px 0 0; }
+    .about { background: var(--cream); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+    .about-images { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: center; }
+    .about-images img { width: 100%; object-fit: cover; border-radius: 18px; height: 260px; }
+    .about-images img:last-child { margin-top: 50px; height: 300px; }
+    .about-copy h2 { font-size: clamp(34px, 4vw, 48px); margin: 15px 0; }
+    .about-copy p { color: var(--muted); font-size: 14px; line-height: 1.85; }
+    .features { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 28px; }
+    .feature { display: flex; gap: 12px; align-items: start; }
+    .feature-icon { background: #e8e3d7; width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; flex-shrink: 0; }
+    .feature strong { display: block; font-size: 12px; margin: 2px 0 5px; }
+    .feature small { color: var(--muted); font-size: 11px; line-height: 1.5; }
+    .visit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .visit-card { background: var(--cream); padding: 30px; border-radius: 20px; }
+    .visit-card h3 { font-size: 25px; margin: 0 0 18px; }
+    .visit-line { display: flex; gap: 12px; margin: 16px 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .visit-line b { color: var(--brown); display: block; }
+    .map-placeholder { min-height: 270px; border-radius: 20px; background: linear-gradient(135deg, #e4e0d3, #d0d8c6); display: grid; place-items: center; text-align: center; padding: 25px; color: var(--brown); }
+    .map-placeholder span { display: block; font-size: 36px; margin-bottom: 8px; }
+    .map-placeholder p { font-size: 13px; line-height: 1.7; }
+    .cta { background: var(--brown); color: white; padding: 70px 0; text-align: center; }
+    .cta h2 { font-size: clamp(34px, 4vw, 50px); margin: 0 0 15px; }
+    .cta p { color: #d8c8bb; font-size: 14px; margin-bottom: 25px; }
+    footer { background: #291b15; color: #d8c8bb; padding: 26px 0; font-size: 11px; }
+    .footer-row { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-row strong { color: white; }
+    @media (max-width: 820px) {
+      .nav-links { gap: 16px; }
+      .hero-grid { gap: 30px; }
+      .hero-image, .hero-image img { min-height: 360px; height: 360px; }
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-grid { gap: 35px; }
+    }
+    @media (max-width: 620px) {
+      .container { width: min(100% - 30px, 1120px); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-links { display: none; position: absolute; top: 66px; left: 0; right: 0; padding: 20px; background: var(--paper); border-bottom: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 18px; }
+      .nav-links.open { display: flex; }
+      .nav-links .btn { width: 100%; }
+      .hero { padding: 50px 0 65px; }
+      .hero-grid, .about-grid, .visit-grid { grid-template-columns: 1fr; }
+      .hero-image { margin: 10px 10px 0; min-height: 340px; }
+      .hero-image img { height: 340px; min-height: 340px; }
+      .floating-card { left: -10px; bottom: 18px; }
+      section { padding: 65px 0; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .menu-card img { height: 220px; }
+      .about-images img { height: 220px; }
+      .about-images img:last-child { height: 250px; margin-top: 30px; }
+      .features { gap: 14px; }
+      .feature { gap: 8px; }
+      .visit-card { padding: 23px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A little pause, a better day — your coffee is waiting ☕</div>
+  <header>
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home"><span class="brand-mark">☕</span> Brew &amp; Bloom</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#menu">Our Menu</a>
+        <a href="#story">Our Story</a>
+        <a href="#visit">Find Us</a>
+        <a class="btn btn-dark" href="#menu">Explore Menu ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Your neighborhood coffee spot</div>
+          <h1>Good coffee.<br><em>Better moments.</em></h1>
+          <p class="hero-copy">A cozy little corner for slow mornings, quick catch-ups, and everything in between. Come for the coffee, stay for the feeling.</p>
+          <div class="hero-actions">
+            <a class="btn btn-dark" href="#menu">See Our Menu <span>↗</span></a>
+            <a class="btn btn-light" href="#visit">Visit the Café</a>
+          </div>
+          <div class="hero-note">
+            <div class="mini-avatars"><span>☕</span><span>✦</span><span>♡</span></div>
+            <span>Freshly brewed, made with care.</span>
+          </div>
+        </div>
+        <div class="hero-image">
+          <img src="https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1000&q=85" alt="Warm, cozy coffee shop interior">
+          <div class="floating-card"><strong>Made for your moment</strong><small>Good things take a little brew.</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">A few favorites</div>
+          <h2>Something delicious<br>for every mood.</h2>
+          <p>From your everyday espresso to a sweet little treat, find your new favorite in our menu.</p>
+        </div>
+        <div class="menu-tabs" role="group" aria-label="Filter menu">
+          <button class="tab active" data-filter="all">All favorites</button>
+          <button class="tab" data-filter="coffee">Coffee</button>
+          <button class="tab" data-filter="noncoffee">Non-coffee</button>
+          <button class="tab" data-filter="pastry">Pastries</button>
+        </div>
+        <div class="menu-grid">
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1461023052043-07c7c9a4e9b1?auto=format&fit=crop&w=800&q=80" alt="Iced latte">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Iced Latte</h3><span class="price">₱150</span></div><p>Espresso, chilled milk, and a smooth finish over ice.</p></div>
+          </article>
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Cappuccino">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Cappuccino</h3><span class="price">₱140</span></div><p>A balanced espresso with silky milk and soft foam.</p></div>
+          </article>
+          <article class="menu-card" data-category="coffee">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=800&q=80" alt="Cold brew coffee">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Cold Brew</h3><span class="price">₱160</span></div><p>Slow-steeped for a mellow, refreshing coffee kick.</p></div>
+          </article>
+          <article class="menu-card" data-category="noncoffee">
+            <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80" alt="Matcha latte">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Matcha Latte</h3><span class="price">₱160</span></div><p>Earthy green tea blended with creamy milk.</p></div>
+          </article>
+          <article class="menu-card" data-category="pastry">
+            <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80" alt="Fresh croissant">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Butter Croissant</h3><span class="price">₱95</span></div><p>Golden, flaky layers baked to a buttery finish.</p></div>
+          </article>
+          <article class="menu-card" data-category="pastry">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80" alt="Chocolate cake">
+            <div class="menu-card-body"><div class="menu-card-top"><h3>Chocolate Cake</h3><span class="price">₱180</span></div><p>Rich chocolate layers for your well-deserved treat.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="story">
+      <div class="container about-grid">
+        <div class="about-images">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=700&q=85" alt="Coffee being prepared">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=700&q=85" alt="Coffee beans and brewing equipment">
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Our little story</div>
+          <h2>More than coffee.<br>A place to <em>belong.</em></h2>
+          <p>Brew &amp; Bloom was created around a simple idea: everyone deserves a comfortable place to take a breath. We serve carefully prepared drinks, fresh bites, and a warm welcome — whether you're catching up with friends or enjoying a quiet moment on your own.</p>
+          <div class="features">
+            <div class="feature"><span class="feature-icon">✦</span><div><strong>Quality ingredients</strong><small>Thoughtfully chosen, freshly served.</small></div></div>
+            <div class="feature"><span class="feature-icon">♡</span><div><strong>Made with care</strong><small>Every cup gets our attention.</small></div></div>
+            <div class="feature"><span class="feature-icon">⌂</span><div><strong>Cozy atmosphere</strong><small>Your favorite little escape.</small></div></div>
+            <div class="feature"><span class="feature-icon">☕</span><div><strong>Community first</strong><small>Good coffee, good company.</small></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Come say hello</div>
+          <h2>Your next coffee break<br>starts right here.</h2>
+          <p>Drop by for a cup, a catch-up, or a little time just for you.</p>
+        </div>
+        <div class="visit-grid">
+          <div class="visit-card">
+            <h3>Visit our café</h3>
+            <div class="visit-line"><span>📍</span><div><b>Our address</b>123 Café Street, Your City, Philippines</div></div>
+            <div class="visit-line"><span>◷</span><div><b>Opening hours</b>Monday–Sunday · 8:00 AM–9:00 PM</div></div>
+            <div class="visit-line"><span>✉</span><div><b>Say hello</b>hello@brewandbloom.example</div></div>
+            <a class="btn btn-dark" href="mailto:hello@brewandbloom.example?subject=Hello%20Brew%20%26%20Bloom">Contact the Café ↗</a>
+          </div>
+          <div class="map-placeholder">
+            <div><span>📍</span><strong>Find your way to Brew &amp; Bloom</strong><p>Replace this sample location with your café's Google Maps embed or directions link.</p><a class="btn btn-light" href="#visit">Location details</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container">
+        <h2>Take a sip. Stay a while.</h2>
+        <p>Your favorite cup and your cozy corner are waiting.</p>
+        <a class="btn btn-light" href="#menu">Find Your Favorite ☕</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><span><strong>Brew &amp; Bloom</strong> · Coffee &amp; Comfort</span><span>© <span id="year"></span> Brew &amp; Bloom. Made with love.</span></div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.textContent = '☰';
+    }));
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(item => item.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.filter;
+        document.querySelectorAll('.menu-card').forEach(card => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
